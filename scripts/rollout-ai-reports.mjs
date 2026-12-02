@@ -2,6 +2,7 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { TIDE_STATIONS } from "../lib/tide-stations.mjs";
+import { internationalSpots } from "../lib/international-spots.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const homepage = await readFile(path.join(root, "index.html"), "utf8");
@@ -22,8 +23,10 @@ const spots = Object.fromEntries(rows.map(([name, place, region, latitude, longi
   }];
 }));
 
+const internationalSlugs = new Set(internationalSpots.map((spot) => spot[6]));
 const spotDirectories = (await readdir(path.join(root, "spots"), { withFileTypes: true }))
-  .filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  .filter((entry) => entry.isDirectory() && !internationalSlugs.has(entry.name))
+  .map((entry) => entry.name).sort();
 const missingPages = Object.keys(spots).filter((slug) => !spotDirectories.includes(slug));
 const extraPages = spotDirectories.filter((slug) => !spots[slug]);
 if (missingPages.length || extraPages.length) {

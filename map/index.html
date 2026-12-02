@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Surf Spot Map — decent.surf</title>
+  <link rel="stylesheet" href="/assets/vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="./map.css">
+  <script type="module" src="./map.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="/" class="brand"><img src="/assets/images/decent.png" width="1200" height="478" alt="decent"><span>.surf</span></a>
+    <a class="list-view-link" href="/">List View</a>
+  </header>
+  <main>
+    <h1>Surf Spot Map</h1>
+    <div id="map" aria-label="Interactive surf spot globe"></div>
+    <p id="map-status" role="status" hidden></p>
+  </main>
+  <dialog id="spot-dialog" aria-labelledby="spot-name">
+    <div class="dialog-heading">
+      <div><h2 id="spot-name"></h2><p id="spot-place"></p></div>
+      <form method="dialog"><button type="submit" aria-label="Close conditions" autofocus>×</button></form>
+    </div>
+    <div id="spot-conditions"></div>
+    <a id="spot-page">View location page</a>
+  </dialog>
+</body>
+</html>

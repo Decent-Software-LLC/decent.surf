@@ -13,7 +13,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Live wave height, period, direction, and water temperature for iconic U.S. surf spots."
+      content="Modeled wave height, period, direction, and water temperature for iconic surf spots worldwide."
     />
     <meta name="theme-color" content="#eef7fa" />
     <title>decent.surf — Current Surf Conditions</title>
@@ -60,6 +60,8 @@
 
       .site-header { padding: 28px 0 18px; }
       .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+      .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+      .map-link svg { display: block; width: 20px; height: 20px; }
       .wordmark { display: inline-flex; align-items: center; margin: 0; line-height: 1; }
       .wordmark__logo { display: block; width: 136px; height: auto; object-fit: contain; }
       .wordmark__extension {
@@ -298,7 +300,12 @@
           <img class="wordmark__logo" src="assets/images/decent.png" alt="decent" width="1200" height="478" />
           <span class="wordmark__extension">.surf</span>
         </h1>
-        <a class="gear-link" href="#dawn-patrol">gear up</a>
+        <nav class="header-actions" aria-label="Surf tools">
+          <a class="gear-link map-link" href="/map/" aria-label="Surf spot map">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+          </a>
+          <a class="gear-link" href="#dawn-patrol">gear up</a>
+        </nav>
       </div>
     </header>
 
@@ -313,9 +320,9 @@
             <h2 id="conditions-heading">Know before you paddle out.</h2>
           </div>
           <div class="hero-lower">
-            <p class="hero-copy">A clean read on waves at 100 iconic U.S. breaks. Conditions are modeled at each location and updated hourly.</p>
+            <p class="hero-copy">A clean read on waves at 150 iconic breaks worldwide. Conditions are modeled at each location and updated hourly.</p>
             <div class="summary" aria-label="Conditions summary">
-              <a class="summary-card" href="#locations-list"><strong class="summary-value" id="spot-count">100</strong><span class="summary-label">Surf spots</span></a>
+              <a class="summary-card" href="#locations-list"><strong class="summary-value" id="spot-count">150</strong><span class="summary-label">Surf spots</span></a>
               <a class="summary-card" id="largest-wave-link" href="#locations-list"><strong class="summary-value" id="best-height">—</strong><span class="summary-label">Largest now</span></a>
             </div>
           </div>
@@ -391,7 +398,9 @@
       </div>
     </footer>
 
-    <script>
+    <script type="module">
+      import { continents, internationalSpots } from "./lib/international-spots.mjs";
+
       const regionRanks = {};
       const spots = [
         ["Cape Hatteras Lighthouse", "Buxton, NC", "east", 35.251, -75.529], ["Sebastian Inlet", "Melbourne Beach, FL", "east", 27.86, -80.447],
@@ -451,6 +460,24 @@
         rank: regionRanks[region] = (regionRanks[region] || 0) + 1
       }));
 
+      const domesticCount = spots.length;
+      const regionLabels = { east: "East Coast", west: "West Coast", hawaii: "Hawaiʻi", ...continents };
+      for (const [name, place, region, lat, lon, , slug] of internationalSpots) {
+        const rank = regionRanks[region] = (regionRanks[region] || 0) + 1;
+        spots.push({ name, place, region, lat, lon, slug, rank });
+      }
+      const tabs = document.querySelector('[data-region="all"]').parentElement;
+      for (const [region, label] of Object.entries(continents)) {
+        const tab = document.createElement("button");
+        tab.className = "tab";
+        tab.type = "button";
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", "false");
+        tab.dataset.region = region;
+        tab.textContent = label;
+        tabs.append(tab);
+      }
+
       const body = document.querySelector("#conditions-body");
       const search = document.querySelector("#spot-search");
       const empty = document.querySelector("#empty-state");
@@ -461,7 +488,7 @@
       const personalSpotWave = document.querySelector("#personal-spot-wave");
       const personalSpotLink = document.querySelector("#personal-spot-link");
       let activeRegion = "all";
-      let conditions = [];
+      let conditions = spots;
       let nearestSelection = null;
 
       const compass = (degrees) => {
@@ -574,7 +601,6 @@
       function render() {
         const query = search.value.trim().toLowerCase();
         const visible = conditions.filter((spot) => (activeRegion === "all" || spot.region === activeRegion) && `${spot.name} ${spot.place}`.toLowerCase().includes(query));
-        const regionLabels = { east: "East Coast", west: "West Coast", hawaii: "Hawaii" };
         let previousRegion = "";
         const largest = visible.reduce((max, spot) => Math.max(max, spot.waveHeight || 0), 0);
         empty.hidden = visible.length > 0;
@@ -598,16 +624,16 @@
         document.querySelector("#largest-wave-link").href = largestSpot ? `#spot-${largestSpot.slug}` : "#locations-list";
       }
 
-      async function loadConditions() {
-        const latitude = spots.map((spot) => spot.lat).join(",");
-        const longitude = spots.map((spot) => spot.lon).join(",");
+      async function fetchConditions(batch) {
+        const latitude = batch.map((spot) => spot.lat).join(",");
+        const longitude = batch.map((spot) => spot.lon).join(",");
         const parameters = new URLSearchParams({ latitude, longitude, current: "wave_height,wave_direction,wave_period,sea_surface_temperature", length_unit: "imperial", temperature_unit: "fahrenheit", timezone: "auto" });
         try {
           const response = await fetch(`https://marine-api.open-meteo.com/v1/marine?${parameters}`, { cache: "no-store" });
           if (!response.ok) throw new Error(`Marine service returned ${response.status}`);
           const payload = await response.json();
           const results = Array.isArray(payload) ? payload : [payload];
-          conditions = spots.map((spot, index) => ({
+          return batch.map((spot, index) => ({
             ...spot,
             waveHeight: results[index]?.current?.wave_height,
             wavePeriod: results[index]?.current?.wave_period,
@@ -615,13 +641,18 @@
             waterTemperature: results[index]?.current?.sea_surface_temperature,
             time: results[index]?.current?.time
           }));
-          const latest = conditions.find((spot) => spot.time)?.time;
-          document.querySelector("#updated-at").textContent = latest ? `Conditions updated ${new Date(latest).toLocaleString([], { dateStyle: "medium", timeStyle: "short" })}` : "Latest available conditions";
         } catch (error) {
-          conditions = spots.map((spot) => ({ ...spot }));
-          document.querySelector("#updated-at").textContent = "Live conditions are temporarily unavailable.";
           console.error(error);
+          return batch;
         }
+      }
+
+      async function loadConditions() {
+        const batches = [spots.slice(0, domesticCount), spots.slice(domesticCount)];
+        conditions = (await Promise.all(batches.map(fetchConditions))).flat();
+        document.querySelector("#updated-at").textContent = conditions.some((spot) => spot.time)
+          ? "Latest available modeled conditions"
+          : "Live conditions are temporarily unavailable.";
         render();
         renderPersonalSpot();
       }
@@ -662,6 +693,7 @@
       renderPersonalSpot();
       requestNearestSpot();
       watchLocationPermission();
+      render();
       loadConditions();
       window.addEventListener("pageshow", () => {
         renderPersonalSpot();
