@@ -79,12 +79,15 @@ class SurfConditions extends HTMLElement {
 
     this.innerHTML = `
       <article class="surf-widget-card">
-        <img class="surf-widget-art" src="/assets/images/decent-wave-icon.png" alt="" width="400" height="400" />
-        <div class="surf-widget-heading">
-          <div><span class="surf-widget-kicker">Right now</span><h2>Wave height</h2></div>
-          <span class="surf-widget-rating surf-widget-rating--${condition.toLowerCase()}">${condition}</span>
+        <div class="surf-widget-overview">
+          <img class="surf-widget-art" src="/assets/images/decent-wave-icon.png" alt="" width="400" height="400" />
+          <div class="surf-widget-heading">
+            <span class="surf-widget-kicker">Right now</span>
+            <span class="surf-widget-rating surf-widget-rating--${condition.toLowerCase()}">${condition}</span>
+            <h2>Wave height</h2>
+          </div>
+          <div class="surf-widget-primary"><strong>${heightDisplay}</strong><span>feet</span></div>
         </div>
-        <div class="surf-widget-primary"><strong>${heightDisplay}</strong><span>feet</span></div>
         <div class="surf-widget-grid">
           <div><span>Period</span><strong>${this.value(period)} sec</strong></div>
           <div><span>Direction</span><strong class="surf-widget-direction"><i style="transform:rotate(${Number.isFinite(direction) ? direction : 0}deg)">↓</i>${this.compass(direction)} ${this.value(direction)}°</strong></div>

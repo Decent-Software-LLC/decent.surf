@@ -22,7 +22,7 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JQVVRLSHDL"></script>
     <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-JQVVRLSHDL");</script>
-    <script type="module" src="/components/surf-conditions.js?v=7"></script>
+    <script type="module" src="/components/surf-conditions.js?v=8"></script>
     <script type="module" src="/components/share-spot.js?v=4"></script>
     <script type="module" src="/components/dawn-patrol.js"></script>
     <script type="module" src="/components/ai-surf-report.js?v=8"></script>
@@ -48,8 +48,9 @@
       surf-conditions { display:block; margin-bottom:34px; }
       .surf-widget-state { padding:55px; border:1px solid var(--line); border-radius:24px; background:white; color:var(--muted); text-align:center; box-shadow:var(--shadow); }
       .surf-widget-card { position:relative; padding:clamp(24px,5vw,48px); overflow:hidden; border:1px solid var(--line); border-radius:25px; color:white; background:linear-gradient(135deg,#07536f,#1594b9); box-shadow:0 24px 55px rgb(7 83 111/.24); }
-      .surf-widget-art { position:absolute; z-index:0; top:50%; right:6px; width:clamp(150px,21vw,225px); height:auto; opacity:1; filter:drop-shadow(0 10px 14px rgb(2 45 64/.2)); transform:translateY(-50%); pointer-events:none; }
-      .surf-widget-heading { position:relative; z-index:1; display:flex; align-items:start; justify-content:space-between; gap:20px; }
+      .surf-widget-overview { position:relative; display:flow-root; }
+      .surf-widget-art { position:absolute; z-index:0; top:0; right:6px; max-height:100%; object-fit:contain; object-position:top right; width:clamp(150px,21vw,225px); height:auto; opacity:1; filter:drop-shadow(0 10px 14px rgb(2 45 64/.2)); pointer-events:none; }
+      .surf-widget-heading { position:relative; z-index:1; display:flex; flex-direction:column; align-items:start; gap:6px; }
       .surf-widget-kicker { color:#bdeafa; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
       .surf-widget-heading h2 { margin:5px 0 0; color:#bdeafa; font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
       .surf-widget-rating { position:relative; z-index:2; display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border-radius:999px; color:#fff; background:rgb(3 48 68/.94); box-shadow:0 3px 10px rgb(2 45 64/.22); font-size:11px; font-weight:800; text-transform:uppercase; }
@@ -101,7 +102,7 @@
         .location-head { gap:12px; }
         .location-head > share-spot { font-size:42px; }
         .surf-widget-grid { grid-template-columns:1fr; }
-        .surf-widget-art { top:50%; right:4px; width:132px; }
+        .surf-widget-art { right:4px; width:132px; }
         .forecast-grid { display:flex; margin-inline:-14px; padding:0 14px 12px; overflow-x:auto; scroll-snap-type:x mandatory; }
         .day-card { flex:0 0 126px; scroll-snap-align:start; }
         .section-heading,.data-meta { align-items:start; flex-direction:column; }

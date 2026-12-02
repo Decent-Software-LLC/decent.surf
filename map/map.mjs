@@ -1,7 +1,7 @@
 import { Map as GlobeMap, Marker, NavigationControl, setWorkerUrl } from "/assets/vendor/maplibre/maplibre-gl.mjs";
 import { SPOTS } from "/lib/spots.mjs";
 import { internationalSpots } from "/lib/international-spots.mjs";
-import "/components/surf-conditions.js?v=7";
+import "/components/surf-conditions.js?v=8";
 
 const spots = [
   ...Object.entries(SPOTS).map(([slug, spot]) => ({ slug, ...spot })),
