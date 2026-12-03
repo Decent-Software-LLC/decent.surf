@@ -19,7 +19,7 @@ const linkedSpot = () => spots.find((spot) => mapHash(spot) === window.location.
 function showSpot(spot) {
   document.querySelector("#spot-name").textContent = spot.name;
   document.querySelector("#spot-place").textContent = spot.place;
-  document.querySelector("#spot-page").href = `/spots/${spot.slug}/`;
+  document.querySelector("#spot-page").href = `/spots/${spot.slug}/#forecast-heading`;
   const share = document.querySelector("#spot-share");
   share.setAttribute("spot-name", spot.name);
   share.setAttribute("share-url", `/map/${mapHash(spot)}`);
