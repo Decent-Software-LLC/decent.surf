@@ -1,7 +1,7 @@
 import { Map as GlobeMap, Marker, NavigationControl, setWorkerUrl } from "/assets/vendor/maplibre/maplibre-gl.mjs";
 import { SPOTS } from "/lib/spots.mjs";
 import { internationalSpots } from "/lib/international-spots.mjs";
-import "/components/surf-conditions.js?v=8";
+import "/components/surf-conditions.js?v=9";
 import "/components/share-spot.js?v=5";
 
 const spots = [
@@ -38,7 +38,7 @@ dialog.addEventListener("close", () => {
 
 function showMapError() {
   status.hidden = false;
-  status.textContent = "The globe couldn’t load. Open List View to browse surf spots.";
+  status.textContent = "The globe couldn’t load. Open Spot List to browse surf spots.";
 }
 
 try {

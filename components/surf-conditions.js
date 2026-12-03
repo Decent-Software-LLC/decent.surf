@@ -40,7 +40,7 @@ class SurfConditions extends HTMLElement {
       const response = await fetch(`https://marine-api.open-meteo.com/v1/marine?${parameters}`, { cache: "no-store" });
       if (!response.ok) throw new Error(`Marine service returned ${response.status}`);
       const data = await response.json();
-      this.renderConditions(spot, data.current, data.timezone_abbreviation);
+      this.renderConditions(spot, data.current, data.utc_offset_seconds);
       this.dispatchEvent(new CustomEvent("conditions-loaded", { detail: data, bubbles: true }));
     } catch (error) {
       console.error(error);
@@ -65,7 +65,25 @@ class SurfConditions extends HTMLElement {
     this.innerHTML = `<div class="surf-widget-state surf-widget-error">${message}</div>`;
   }
 
-  renderConditions(spot, current, timezone) {
+  formatTimestamp(timestamp, offsetSeconds) {
+    const match = /^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(timestamp);
+    if (!match) return "Update time unavailable";
+
+    const [, date, hours, minutes] = match;
+    const hour = Number(hours);
+    const time = `${hour % 12 || 12}:${minutes} ${hour < 12 ? "AM" : "PM"}`;
+    const local = `Updated ${date} ${time} local time`;
+    if (!Number.isFinite(offsetSeconds)) return local;
+
+    const offset = Math.abs(offsetSeconds);
+    const offsetHours = Math.floor(offset / 3600);
+    const offsetMinutes = Math.floor(offset / 60) % 60;
+    const sign = offsetSeconds < 0 ? "-" : "+";
+    const fraction = offsetMinutes ? `:${String(offsetMinutes).padStart(2, "0")}` : "";
+    return `${local} (GMT ${sign}${offsetHours}${fraction})`;
+  }
+
+  renderConditions(spot, current, offsetSeconds) {
     const number = (value) => value === null || value === undefined ? NaN : Number(value);
     const height = number(current.wave_height);
     const period = number(current.wave_period);
@@ -93,7 +111,7 @@ class SurfConditions extends HTMLElement {
           <div><span>Direction</span><strong class="surf-widget-direction"><i style="transform:rotate(${Number.isFinite(direction) ? direction : 0}deg)">↓</i>${this.compass(direction)} ${this.value(direction)}°</strong></div>
           <div><span>Water</span><strong>${this.value(temperature)}°F</strong></div>
         </div>
-        <p class="surf-widget-time">Updated ${current.time.replace("T", " ")} ${timezone || "local time"}</p>
+        <p class="surf-widget-time">${this.formatTimestamp(current.time, offsetSeconds)}</p>
       </article>`;
   }
 }

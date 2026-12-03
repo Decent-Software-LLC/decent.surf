@@ -1,7 +1,7 @@
-const CACHE_NAME = "decent-surf-v17";
+const CACHE_NAME = "decent-surf-v18";
 const APP_SHELL = [
   "/",
-  "/components/surf-conditions.js?v=8",
+  "/components/surf-conditions.js?v=9",
   "/components/share-spot.js?v=4",
   "/components/dawn-patrol.js?v=2",
   "/manifest.webmanifest",

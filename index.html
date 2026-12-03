@@ -39,6 +39,8 @@
         --line: #d9e8ee;
         --decent: #13866f;
         --fair: #d78322;
+        --warn-light: #fff2df;
+        --warn-ink: #854600;
         --small: #718492;
         --shadow: 0 18px 48px rgb(21 74 96 / 0.1);
       }
@@ -86,15 +88,30 @@
         transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
       }
       .gear-link:hover, .gear-link:focus-visible { border-color: #a9cedb; color: var(--ocean); background: white; }
+      .gear-link--warn { border-color: var(--fair); color: var(--warn-ink); background: var(--warn-light); }
+      .gear-link--warn:hover, .gear-link--warn:focus-visible { border-color: var(--warn-ink); color: var(--warn-ink); background: #ffe4bc; }
 
       main { padding: 34px 0 80px; }
-      .hero { display: grid; grid-template-columns: clamp(130px, 17vw, 210px) 1fr; align-items: center; gap: 22px 28px; margin-bottom: 30px; }
-      .hero-art { align-self: center; margin: 0; }
-      .hero-art img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgb(14 82 107 / 0.16)); }
-      .hero-lower { display: flex; grid-column: 1 / -1; align-items: end; justify-content: space-between; gap: 28px; }
+      .hero { position: relative; isolation: isolate; overflow: hidden; margin-bottom: 30px; background: #d9edf2; }
+      .hero::before {
+        position: absolute;
+        z-index: -1;
+        inset: -16px;
+        content: "";
+        background:
+          repeating-linear-gradient(178deg, transparent 0 18px, rgb(255 255 255 / .22) 20px 23px, transparent 28px 42px) bottom / 100% 48% no-repeat,
+          linear-gradient(180deg, #527f90 0%, #24586e 27%, #285d71 62%, #a5ced8 85%, #e2f3f5 100%);
+        filter: blur(7px);
+      }
+      .hero-inner { display: grid; grid-template-columns: clamp(190px, 28vw, 360px) minmax(0, 1fr); align-items: center; gap: 16px 28px; padding-block: clamp(18px, 3vw, 32px); }
+      .hero-art { position: relative; z-index: -1; grid-row: span 2; align-self: stretch; margin: 0; }
+      .hero-art img { position: absolute; top: 50%; right: 0; width: 128%; height: auto; transform: translateY(-50%); filter: drop-shadow(0 14px 18px rgb(14 82 107 / .16)); }
+      .hero-lower { grid-column: 2; }
       .eyebrow { margin: 0 0 8px; color: var(--ocean); font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
       h2 { max-width: 720px; margin: 0; color: var(--ocean-dark); font-size: clamp(34px, 6vw, 64px); letter-spacing: -0.055em; line-height: 0.98; }
-      .hero-copy { max-width: 650px; margin: 18px 0 0; color: var(--muted); font-size: 17px; line-height: 1.55; }
+      .hero h2 { color: white; text-shadow: 0 2px 10px rgb(7 54 74 / .45); }
+      .hero .eyebrow { color: var(--warn-light); }
+      .hero-copy { max-width: 650px; margin: 10px 0 0; color: white; font-size: 17px; line-height: 1.45; text-shadow: 0 1px 6px rgb(7 54 74 / .55); }
       .summary { display: grid; grid-template-columns: repeat(2, 110px); gap: 10px; }
       .summary-card { display: block; padding: 17px; border: 1px solid var(--line); border-radius: 16px; color: inherit; background: rgb(255 255 255 / 0.72); text-decoration: none; transition: border-color 160ms ease, background 160ms ease, transform 160ms ease; }
       .summary-card:hover, .summary-card:focus-visible { border-color: #a9cedb; background: white; transform: translateY(-2px); }
@@ -145,7 +162,7 @@
       .rating { display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px; border: 0; border-radius: 999px; background: #eef3f5; color: var(--small); cursor: help; font-size: 11px; font-weight: 800; text-transform: uppercase; }
       .rating::before { width: 7px; height: 7px; border-radius: 50%; background: currentColor; content: ""; }
       .rating.decent { color: var(--decent); background: #e7f6f1; }
-      .rating.fair { color: var(--fair); background: #fff2df; }
+      .rating.fair { color: var(--fair); background: var(--warn-light); }
       .rating:focus-visible { outline: 2px solid var(--ocean); outline-offset: 3px; }
       .condition-tooltip {
         position: absolute;
@@ -231,8 +248,9 @@
       .footer-copyright { margin: 0; color: #a8bac4; font-size: 12px; }
 
       @media (max-width: 800px) {
-        .hero { grid-template-columns: 120px 1fr; align-items: center; }
-        .hero-lower { align-items: stretch; flex-direction: column; }
+        .hero-inner { grid-template-columns: minmax(120px, 28%) minmax(0, 1fr); }
+        .hero-art { grid-row: auto; }
+        .hero-lower { grid-column: 1 / -1; }
         .summary { grid-template-columns: repeat(2, 1fr); }
         .toolbar { align-items: stretch; flex-direction: column; }
         .tabs { overflow-x: auto; }
@@ -264,9 +282,10 @@
         .wordmark__logo { width: 101px; }
         .wordmark__extension { font-size: 31px; transform: none; }
         main { padding-top: 18px; }
-        .hero { grid-template-columns: 92px 1fr; gap: 16px; }
+        .hero-inner { grid-template-columns: minmax(86px, 30%) minmax(0, 1fr); gap: 16px; }
+        .hero h2 { font-size: clamp(29px, 8vw, 40px); }
         h2 { font-size: 40px; }
-        .hero-copy { font-size: 15px; }
+        .hero-copy { display: none; }
         .personal-spot { grid-template-columns: minmax(0, 1fr) auto; padding: 15px; }
         .personal-spot-button { grid-column: 1 / -1; width: 100%; }
         .meta { flex-direction: column; gap: 6px; }
@@ -304,23 +323,23 @@
           <a class="gear-link map-link" href="/map/" aria-label="Surf spot map">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
           </a>
-          <a class="gear-link" href="https://decentsoftwear.com/" target="_blank" rel="noopener">gear up</a>
+          <a class="gear-link gear-link--warn" href="https://decentsoftwear.com/" target="_blank" rel="noopener">gear up</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <div class="container">
-        <section class="hero" aria-labelledby="conditions-heading">
+      <section class="hero" aria-labelledby="conditions-heading">
+        <div class="container hero-inner">
           <figure class="hero-art">
             <img src="assets/images/clay-surfer.png" alt="Claymation surfer with a ponytail riding a curling wave" width="600" height="600" />
           </figure>
           <div>
             <p class="eyebrow">Current conditions</p>
-            <h2 id="conditions-heading">Know before you paddle out.</h2>
+            <h2 id="conditions-heading">Your hourly surf report and forecast</h2>
+            <p class="hero-copy">A clean read on waves at 150 iconic breaks worldwide. Conditions are modeled at each location and updated hourly.</p>
           </div>
           <div class="hero-lower">
-            <p class="hero-copy">A clean read on waves at 150 iconic breaks worldwide. Conditions are modeled at each location and updated hourly.</p>
             <div class="summary" aria-label="Conditions summary">
               <a class="summary-card" href="#locations-list"><strong class="summary-value" id="spot-count">150</strong><span class="summary-label">Surf spots</span></a>
               <a class="summary-card" id="largest-wave-link" href="#locations-list"><strong class="summary-value" id="best-height">—</strong><span class="summary-label">Largest now</span></a>
@@ -335,8 +354,9 @@
             <div class="personal-spot-wave"><span>Wave height</span><strong id="personal-spot-wave">—</strong></div>
             <a class="personal-spot-button" id="personal-spot-link" href="/">Full Report</a>
           </aside>
-        </section>
-
+        </div>
+      </section>
+      <div class="container">
         <div class="toolbar" id="locations-list">
           <div class="tabs" role="tablist" aria-label="Filter by coast">
             <button class="tab" type="button" role="tab" aria-selected="true" data-region="all">All spots</button>
