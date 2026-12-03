@@ -2,7 +2,7 @@ import { Map as GlobeMap, Marker, NavigationControl, setWorkerUrl } from "/asset
 import { SPOTS } from "/lib/spots.mjs";
 import { internationalSpots } from "/lib/international-spots.mjs";
 import "/components/surf-conditions.js?v=9";
-import "/components/share-spot.js?v=5";
+import "/components/share-spot.js?v=6";
 
 const spots = [
   ...Object.entries(SPOTS).map(([slug, spot]) => ({ slug, ...spot })),

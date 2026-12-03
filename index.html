@@ -155,6 +155,9 @@
       .region-divider-row:first-child td { padding-top: 18px; }
       .region-divider { display: inline-flex; padding: 7px 11px; border-radius: 8px; color: white; background: var(--ocean-dark); font-size: 11px; font-weight: 850; letter-spacing: 0.12em; text-transform: uppercase; }
       .spot-cell { display: flex; align-items: center; gap: 13px; text-align: left; }
+      .spot-map-link { display: inline-grid; flex: 0 0 36px; height: 36px; place-items: center; border-radius: 50%; color: var(--ocean-dark); background: #e8f5f8; }
+      .spot-map-link:is(:hover, :focus-visible) { color: white; background: var(--ocean-dark); }
+      .spot-map-link svg { width: 18px; height: 18px; }
       tbody tr[id] { scroll-margin-top: 18px; }
       #locations-list { scroll-margin-top: 18px; }
       .spot-name { display: block; color: var(--ink); font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
@@ -315,6 +318,11 @@
     </style>
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="globe-icon" viewBox="0 0 24 24">
+        <path fill="currentColor" fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 2a9 9 0 0 0-7.8 4.5l2.1.8 1.3-2.2 2.4-.6.8-2.4L12 3Zm7.9 4.7-2.5.6-1.3 2.2-3.4.2-1.5 2.1 1.3 2.6h2.1l.7 3.6.9.8a9 9 0 0 0 3.7-12.1ZM3 12a9 9 0 0 0 8.7 9l-1.9-3.5v-2.3l-2.4-2.6-2.7-.2L3.1 11 3 12Z"/>
+      </symbol>
+    </svg>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BJ7D2HK"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -328,7 +336,7 @@
         </h1>
         <nav class="header-actions" aria-label="Surf tools">
           <a class="gear-link map-link" href="/map/" aria-label="Surf spot map">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>
+            <svg aria-hidden="true"><use href="#globe-icon"/></svg>
           </a>
           <a class="gear-link gear-link--warn" href="https://decentsoftwear.com/" target="_blank" rel="noopener">gear up</a>
         </nav>
@@ -652,7 +660,7 @@
           const divider = activeRegion === "all" && spot.region !== previousRegion ? `<tr class="region-divider-row"><td colspan="6"><span class="region-divider">${regionLabels[spot.region]}</span></td></tr>` : "";
           previousRegion = spot.region;
           return `${divider}<tr id="spot-${spot.slug}">
-            <td data-label="Surf spot"><div class="spot-cell"><span><a class="spot-name" href="/spots/${spot.slug}/">${spot.name}</a><span class="spot-place">${spot.place}</span></span></div></td>
+            <td data-label="Surf spot"><div class="spot-cell"><a class="spot-map-link" href="/map/#spot-${spot.slug}" aria-label="View ${spot.name} on the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M12 1a7 7 0 0 0-7 7c0 4.1 4.4 10.9 6.3 14.4a.8.8 0 0 0 1.4 0C14.6 18.9 19 12.1 19 8a7 7 0 0 0-7-7Zm0 3.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/></svg></a><span><a class="spot-name" href="/spots/${spot.slug}/">${spot.name}</a><span class="spot-place">${spot.place}</span></span></div></td>
             <td data-label="Wave height"><span class="metric">${value(spot.waveHeight)}<small>ft</small></span></td>
             <td data-label="Period"><span class="metric">${value(spot.wavePeriod, 0)}<small>sec</small></span></td>
             <td data-label="Direction"><span class="direction"><span class="direction-arrow" style="transform:rotate(${value(spot.waveDirection, 0)}deg)">↓</span><span class="metric">${compass(spot.waveDirection)}</span></span></td>

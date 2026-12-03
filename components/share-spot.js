@@ -13,7 +13,12 @@ class ShareSpot extends HTMLElement {
       </style>
       <button type="button" aria-label="Share this surf spot" title="Share this surf spot">
         <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M12 15V3m0 0L8 7m4-4 4 4M6 10H4.8A1.8 1.8 0 0 0 3 11.8v7.4A1.8 1.8 0 0 0 4.8 21h14.4a1.8 1.8 0 0 0 1.8-1.8v-7.4a1.8 1.8 0 0 0-1.8-1.8H18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="m5 12 14-8M5 12l14 8" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <g fill="currentColor">
+            <circle cx="5" cy="12" r="4"/>
+            <circle cx="19" cy="4" r="4"/>
+            <circle cx="19" cy="20" r="4"/>
+          </g>
         </svg>
       </button>`;
 
