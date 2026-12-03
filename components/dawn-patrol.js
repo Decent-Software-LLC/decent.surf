@@ -32,7 +32,7 @@ class DawnPatrol extends HTMLElement {
         <img class="surfer" src="/assets/images/clay-beach-surfer.png" alt="Claymation surfer giving a shaka" width="532" height="800" loading="lazy" />
         <div class="copy"><p class="eyebrow" id="dawn-patrol-heading">Dawn Patrol Prep</p><p class="description">Stock up before the next swell rolls through.</p></div>
         <div class="buttons">
-          <a class="button" href="https://www.amazon.com/s?k=Surf+wax&amp;tag=decent-surf-20" target="_blank" rel="sponsored noopener"><img src="/assets/images/clay-surf-wax.png" alt="" width="300" height="300" loading="lazy" /><span>Get more wax</span></a>
+          <a class="button" href="https://decentsoftwear.com/" target="_blank" rel="noopener"><img src="/assets/images/clay-trucker-hat.png" alt="" width="300" height="300" loading="lazy" /><span>decent gear</span></a>
           <a class="button" href="https://www.amazon.com/s?k=rashguard&amp;tag=decent-surf-20" target="_blank" rel="sponsored noopener"><img src="/assets/images/clay-rashguard-surfer.png" alt="" width="300" height="300" loading="lazy" /><span>Got a Rashie?</span></a>
           <a class="button" href="https://www.amazon.com/s?k=wetsuit&amp;tag=decent-surf-20" target="_blank" rel="sponsored noopener"><img src="/assets/images/clay-cold-surfer.png" alt="" width="300" height="300" loading="lazy" /><span>Colder Water</span></a>
           <a class="button" href="https://www.amazon.com/s?k=board+shorts&amp;tag=decent-surf-20" target="_blank" rel="sponsored noopener"><img src="/assets/images/clay-board-shorts.png" alt="" width="300" height="300" loading="lazy" /><span>Board Shorts</span></a>

@@ -50,8 +50,8 @@ for (const slug of spotDirectories) {
     html = html.replace(/\/components\/ai-surf-report\.js\?v=\d+/, "/components/ai-surf-report.js?v=8");
   } else {
     html = html.replace(
-      '    <script type="module" src="/components/dawn-patrol.js"></script>',
-      '    <script type="module" src="/components/dawn-patrol.js"></script>\n    <script type="module" src="/components/ai-surf-report.js?v=8"></script>'
+      /    <script type="module" src="\/components\/dawn-patrol\.js(?:\?v=\d+)?"><\/script>/,
+      '$&\n    <script type="module" src="/components/ai-surf-report.js?v=8"></script>'
     );
   }
   if (!html.includes(`<ai-surf-report spot-slug="${slug}">`)) {
