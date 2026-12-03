@@ -129,7 +129,14 @@
       .personal-spot-button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 10px 17px; border-radius: 999px; color: var(--ocean-dark); background: white; font-size: 12px; font-weight: 800; text-decoration: none; white-space: nowrap; }
       .personal-spot-button:hover, .personal-spot-button:focus-visible { color: var(--ink); background: #dff3f8; }
 
-      .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
+      .toolbar { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+      .filter-controls { display: flex; align-items: center; gap: 10px; width: 100%; }
+      .filter-controls .search { flex: 1; min-width: 0; }
+      .condition-filter { position: relative; display: flex; flex: 0 0 auto; max-width: 52%; }
+      .condition-filter svg { position: absolute; top: 50%; width: 16px; height: 16px; color: var(--ocean-dark); transform: translateY(-50%); pointer-events: none; }
+      .condition-filter .filter-icon { left: 10px; }
+      .condition-filter .dropdown-icon { right: 12px; }
+      .condition-filter select { appearance: none; width: 100%; padding-inline: 32px 36px; }
       .tabs { display: flex; gap: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 999px; background: rgb(255 255 255 / 0.7); }
       .tab { padding: 9px 16px; border: 0; border-radius: 999px; color: var(--muted); background: transparent; cursor: pointer; font-size: 13px; font-weight: 750; }
       .tab[aria-selected="true"] { color: white; background: var(--ocean-dark); }
@@ -150,7 +157,6 @@
       .spot-cell { display: flex; align-items: center; gap: 13px; text-align: left; }
       tbody tr[id] { scroll-margin-top: 18px; }
       #locations-list { scroll-margin-top: 18px; }
-      .rank { display: grid; flex: 0 0 34px; height: 34px; place-items: center; border-radius: 10px; color: var(--ocean); background: #e8f5f8; font-size: 12px; font-weight: 800; }
       .spot-name { display: block; color: var(--ink); font-weight: 800; letter-spacing: -0.01em; text-decoration: none; }
       .spot-name:hover, .spot-name:focus-visible { color: var(--ocean); text-decoration: underline; text-underline-offset: 3px; }
       .spot-place { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
@@ -262,6 +268,7 @@
         tbody { padding: 5px 16px; }
         tbody tr { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 19px 0; border-bottom: 1px solid var(--line); }
         tbody tr:last-child { border-bottom: 0; }
+        tbody tr[id] { padding-left: 20px; }
         td { padding: 0; border: 0; text-align: left; }
         td:first-child { grid-column: 1 / -1; }
         td::before { display: block; margin-bottom: 5px; color: var(--muted); content: attr(data-label); font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -358,13 +365,21 @@
       </section>
       <div class="container">
         <div class="toolbar" id="locations-list">
-          <div class="tabs" role="tablist" aria-label="Filter by coast">
+          <div class="tabs" role="tablist" aria-label="Filter by continent">
             <button class="tab" type="button" role="tab" aria-selected="true" data-region="all">All spots</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-region="east">East Coast</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-region="west">West Coast</button>
-            <button class="tab" type="button" role="tab" aria-selected="false" data-region="hawaii">Hawaiʻi</button>
           </div>
-          <label><span class="sr-only"></span><input class="search" id="spot-search" type="search" placeholder="Search a spot or state…" aria-label="Search surf spots" /></label>
+          <div class="filter-controls">
+            <div class="condition-filter">
+              <svg class="filter-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 4h20l-8 9v7l-4-2v-5z"/></svg>
+              <select class="search" id="condition-filter" aria-label="Filter by condition">
+                <option value="">Show All</option>
+                <option value="fair">Fair to Decent</option>
+                <option value="decent">Just Decent</option>
+              </select>
+              <svg class="dropdown-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22ZM6 10l2-2 4 4 4-4 2 2-6 6z"/></svg>
+            </div>
+            <input class="search" id="spot-search" type="search" placeholder="Search a spot, city or country…" aria-label="Search by spot, city or country" />
+          </div>
         </div>
 
         <div class="table-shell">
@@ -474,14 +489,14 @@
         ["Keālia Beach", "Kauaʻi, HI", "hawaii", 22.099, -159.305], ["Pakalā", "Kauaʻi, HI", "hawaii", 21.956, -159.664],
         ["Banyans", "Hawaiʻi Island, HI", "hawaii", 19.606, -155.976], ["Honoliʻi", "Hawaiʻi Island, HI", "hawaii", 19.755, -155.09],
         ["Pine Trees", "Hawaiʻi Island, HI", "hawaii", 19.697, -156.045]
-      ].map(([name, place, region, lat, lon], index) => ({
-        name, place, region, lat, lon,
+      ].map(([name, place, , lat, lon], index) => ({
+        name, place, region: "north-america", lat, lon, country: "United States USA US",
         slug: name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'ʻ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, ""),
-        rank: regionRanks[region] = (regionRanks[region] || 0) + 1
+        rank: regionRanks["north-america"] = index + 1
       }));
 
       const domesticCount = spots.length;
-      const regionLabels = { east: "East Coast", west: "West Coast", hawaii: "Hawaiʻi", ...continents };
+      const regionLabels = continents;
       for (const [name, place, region, lat, lon, , slug] of internationalSpots) {
         const rank = regionRanks[region] = (regionRanks[region] || 0) + 1;
         spots.push({ name, place, region, lat, lon, slug, rank });
@@ -500,6 +515,7 @@
 
       const body = document.querySelector("#conditions-body");
       const search = document.querySelector("#spot-search");
+      const conditionFilter = document.querySelector("#condition-filter");
       const empty = document.querySelector("#empty-state");
       const personalSpot = document.querySelector("#personal-spot");
       const personalSpotLabel = document.querySelector("#personal-spot-label");
@@ -620,7 +636,13 @@
 
       function render() {
         const query = search.value.trim().toLowerCase();
-        const visible = conditions.filter((spot) => (activeRegion === "all" || spot.region === activeRegion) && `${spot.name} ${spot.place}`.toLowerCase().includes(query));
+        const filter = conditionFilter.value;
+        const visible = conditions.filter((spot) => {
+          if (activeRegion !== "all" && spot.region !== activeRegion) return false;
+          if (!`${spot.name} ${spot.place} ${spot.country || ""}`.toLowerCase().includes(query)) return false;
+          const [, condition] = rating(spot.waveHeight, spot.wavePeriod);
+          return !filter || condition === "decent" || (filter === "fair" && condition === "fair");
+        });
         let previousRegion = "";
         const largest = visible.reduce((max, spot) => Math.max(max, spot.waveHeight || 0), 0);
         empty.hidden = visible.length > 0;
@@ -630,7 +652,7 @@
           const divider = activeRegion === "all" && spot.region !== previousRegion ? `<tr class="region-divider-row"><td colspan="6"><span class="region-divider">${regionLabels[spot.region]}</span></td></tr>` : "";
           previousRegion = spot.region;
           return `${divider}<tr id="spot-${spot.slug}">
-            <td data-label="Surf spot"><div class="spot-cell"><span class="rank">${spot.rank}</span><span><a class="spot-name" href="/spots/${spot.slug}/">${spot.name}</a><span class="spot-place">${spot.place}</span></span></div></td>
+            <td data-label="Surf spot"><div class="spot-cell"><span><a class="spot-name" href="/spots/${spot.slug}/">${spot.name}</a><span class="spot-place">${spot.place}</span></span></div></td>
             <td data-label="Wave height"><span class="metric">${value(spot.waveHeight)}<small>ft</small></span></td>
             <td data-label="Period"><span class="metric">${value(spot.wavePeriod, 0)}<small>sec</small></span></td>
             <td data-label="Direction"><span class="direction"><span class="direction-arrow" style="transform:rotate(${value(spot.waveDirection, 0)}deg)">↓</span><span class="metric">${compass(spot.waveDirection)}</span></span></td>
@@ -684,6 +706,7 @@
         render();
       }));
       search.addEventListener("input", render);
+      conditionFilter.addEventListener("change", render);
       body.addEventListener("click", (event) => {
         const button = event.target.closest(".rating");
         if (!button) return;
