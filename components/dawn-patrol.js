@@ -12,19 +12,19 @@ class DawnPatrol extends HTMLElement {
         .copy { align-self:end; }
         .eyebrow { margin:0 0 5px; color:#147da1; font-size:11px; font-weight:800; letter-spacing:.17em; text-transform:uppercase; }
         .description { margin:0; color:#65798a; font-size:14px; }
-        .buttons { display:grid; grid-template-columns:repeat(4,minmax(max-content,1fr)); gap:8px; align-self:start; }
-        .button { display:flex; align-items:center; gap:8px; min-width:max-content; padding:6px 11px 6px 6px; border-radius:999px; color:#fff; background:#07536f; font-size:11px; font-weight:800; text-decoration:none; transition:background 160ms ease,transform 160ms ease; }
+        .buttons { display:grid; grid-template-columns:repeat(4,max-content); gap:8px; align-self:start; justify-self:start; }
+        .button { display:flex; align-items:center; justify-content:center; gap:8px; padding:6px 20px 6px 12px; border-radius:999px; color:#fff; background:#07536f; font-size:11px; font-weight:800; text-decoration:none; transition:background 160ms ease,transform 160ms ease; }
         .button:hover,.button:focus-visible { background:#147da1; transform:translateY(-1px); }
         .button:focus-visible { outline:3px solid rgb(20 125 161/.22); outline-offset:2px; }
         .button img { display:block; flex:none; width:42px; height:42px; object-fit:contain; }
         .button span { white-space:nowrap; }
-        @media (max-width:800px) { .buttons { grid-template-columns:repeat(2,minmax(max-content,1fr)); } }
+        @media (max-width:800px) { .buttons { grid-template-columns:repeat(2,max-content); } }
         @media (max-width:520px) {
           :host { margin-top:30px; }
           .card { grid-template-columns:70px minmax(0,1fr); gap:8px 14px; padding:18px 16px; }
           .surfer { width:64px; height:92px; }
-          .buttons { grid-column:1/-1; grid-template-columns:1fr; }
-          .button { width:100%; min-width:0; font-size:12px; }
+          .buttons { grid-column:1/-1; grid-template-columns:1fr; justify-self:center; }
+          .button { font-size:12px; }
           .button img { width:48px; height:48px; }
         }
       </style>
