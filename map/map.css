@@ -22,7 +22,7 @@ a { color:#07536f; font-weight:700; }
 .list-view-link:is(:hover,:focus-visible) { border-color:#a9cedb; color:#147da1; background:white; }
 h1 { margin:0 0 24px; color:#07536f; font-size:clamp(38px,7vw,70px); letter-spacing:-.055em; line-height:.95; }
 #map { height:clamp(360px,72dvh,900px); border-radius:20px; background:#102936; overflow:hidden; }
-.surf-pin { display:grid; justify-items:center; border:0; padding:0; background:none; cursor:pointer; }
+.surf-pin { display:grid; justify-items:center; border:0; padding:0; background:none; cursor:pointer; text-decoration:none; }
 .surf-pin img { width:46px; height:32px; object-fit:cover; transform:scale(1.45); pointer-events:none; }
 .surf-pin span { position:relative; display:block; max-width:90px; padding:2px 5px; border-radius:4px; background:#062f45; color:white; font:700 10px/1.2 system-ui,sans-serif; }
 #map:not(.show-pin-labels) .surf-pin span { display:none; }
@@ -35,6 +35,8 @@ dialog::backdrop { background:rgb(3 32 46 / .72); }
 .dialog-heading p { color:var(--muted); }
 .dialog-heading button { min-width:44px; min-height:44px; border:1px solid var(--line); border-radius:50%; background:#eef7fa; color:#07536f; font-size:24px; cursor:pointer; }
 #spot-page { display:inline-block; margin-top:16px; }
+.dialog-actions { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+.dialog-actions share-spot { color:#07536f; font-size:48px; }
 surf-conditions { display:block; }
 .surf-widget-state { padding:55px; border:1px solid var(--line); border-radius:24px; background:white; color:var(--muted); text-align:center; box-shadow:var(--shadow); }
 .surf-widget-card { position:relative; padding:clamp(24px,5vw,48px); overflow:hidden; border:1px solid var(--line); border-radius:25px; color:white; background:linear-gradient(135deg,#07536f,#1594b9); box-shadow:0 24px 55px rgb(7 83 111/.24); }

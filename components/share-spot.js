@@ -22,8 +22,9 @@ class ShareSpot extends HTMLElement {
 
   async share() {
     const heading = this.closest("h1");
-    const title = heading?.childNodes[0]?.textContent?.trim() || document.title;
-    const data = { title: `${title} Surf Conditions — decent.surf`, text: `Check the surf conditions at ${title}.`, url: location.href };
+    const title = this.getAttribute("spot-name") || heading?.childNodes[0]?.textContent?.trim() || document.title;
+    const url = new URL(this.getAttribute("share-url") || location.href, location.href);
+    const data = { title: `${title} Surf Conditions — decent.surf`, text: `Check the surf conditions at ${title}.`, url: url.href };
 
     try {
       if (navigator.share) {

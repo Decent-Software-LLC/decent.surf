@@ -2,6 +2,7 @@ import { Map as GlobeMap, Marker, NavigationControl, setWorkerUrl } from "/asset
 import { SPOTS } from "/lib/spots.mjs";
 import { internationalSpots } from "/lib/international-spots.mjs";
 import "/components/surf-conditions.js?v=8";
+import "/components/share-spot.js?v=5";
 
 const spots = [
   ...Object.entries(SPOTS).map(([slug, spot]) => ({ slug, ...spot })),
@@ -11,11 +12,17 @@ const spots = [
 const dialog = document.querySelector("#spot-dialog");
 const widgetSlot = document.querySelector("#spot-conditions");
 const status = document.querySelector("#map-status");
+const spotZoom = 10;
+const mapHash = (spot) => `#spot-${spot.slug}`;
+const linkedSpot = () => spots.find((spot) => mapHash(spot) === window.location.hash);
 
 function showSpot(spot) {
   document.querySelector("#spot-name").textContent = spot.name;
   document.querySelector("#spot-place").textContent = spot.place;
   document.querySelector("#spot-page").href = `/spots/${spot.slug}/`;
+  const share = document.querySelector("#spot-share");
+  share.setAttribute("spot-name", spot.name);
+  share.setAttribute("share-url", `/map/${mapHash(spot)}`);
 
   const widget = document.createElement("surf-conditions");
   widget.setAttribute("spot", spot.name);
@@ -36,11 +43,19 @@ function showMapError() {
 
 try {
   setWorkerUrl("/assets/vendor/maplibre/maplibre-gl-worker.mjs");
+  const initialSpot = linkedSpot();
   const map = new GlobeMap({
     container: "map",
     style: "https://tiles.openfreemap.org/styles/liberty",
-    center: [-35, 23],
-    zoom: 1.4
+    center: initialSpot ? [initialSpot.longitude, initialSpot.latitude] : [-35, 23],
+    zoom: initialSpot ? spotZoom : 1.4
+  });
+  function focusSpot(spot) {
+    map.jumpTo({ center: [spot.longitude, spot.latitude], zoom: Math.max(map.getZoom(), spotZoom) });
+  }
+  window.addEventListener("hashchange", () => {
+    const spot = linkedSpot();
+    if (spot) focusSpot(spot);
   });
   map.addControl(new NavigationControl(), "bottom-right");
   const mapContainer = map.getContainer();
@@ -62,8 +77,8 @@ try {
   map.once("load", () => {
     status.hidden = true;
     for (const spot of spots) {
-      const pin = document.createElement("button");
-      pin.type = "button";
+      const pin = document.createElement("a");
+      pin.href = mapHash(spot);
       pin.className = "surf-pin";
       pin.setAttribute("aria-label", `View conditions for ${spot.name}, ${spot.place}`);
       const icon = new Image();
@@ -72,7 +87,13 @@ try {
       const label = document.createElement("span");
       label.textContent = spot.name;
       pin.append(icon, label);
-      pin.addEventListener("click", () => showSpot(spot));
+      pin.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (window.location.hash !== pin.hash) history.pushState(null, "", pin.hash);
+        focusSpot(spot);
+        showSpot(spot);
+      });
       new Marker({ element: pin, anchor: "bottom", opacityWhenCovered: 0 })
         .setLngLat([spot.longitude, spot.latitude])
         .addTo(map);

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Surf Spot Map — decent.surf</title>
   <link rel="stylesheet" href="/assets/vendor/maplibre/maplibre-gl.css">
-  <link rel="stylesheet" href="./map.css?v=2">
-  <script type="module" src="./map.mjs?v=2"></script>
+  <link rel="stylesheet" href="./map.css?v=4">
+  <script type="module" src="./map.mjs?v=4"></script>
 </head>
 <body>
   <header>
@@ -21,7 +21,10 @@
   <dialog id="spot-dialog" aria-labelledby="spot-name">
     <div class="dialog-heading">
       <div><h2 id="spot-name"></h2><p id="spot-place"></p></div>
-      <form method="dialog"><button type="submit" aria-label="Close conditions" autofocus>×</button></form>
+      <div class="dialog-actions">
+        <share-spot id="spot-share"></share-spot>
+        <form method="dialog"><button type="submit" aria-label="Close conditions" autofocus>×</button></form>
+      </div>
     </div>
     <div id="spot-conditions"></div>
     <a id="spot-page">View location page</a>
